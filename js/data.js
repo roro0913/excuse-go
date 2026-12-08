@@ -270,7 +270,7 @@
       cats: ['trip', 'family', 'hide'],
       aud: ['family'],
       flavor: 'safe',
-      title: '대학 동기 1박 2일',
+      title: '친구·동기 1박 2일',
       strategy: '여행지·인원·목적을 한 번에 말해 상상의 여지를 지운다',
       risk: 26,
       persuasion: 84,
