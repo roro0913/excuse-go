@@ -139,6 +139,7 @@
       btn.type = 'button';
       btn.setAttribute('role', 'radio');
       btn.dataset.id = tone.id;
+      if (tone.id === 'chaos') btn.classList.add('tone-chaos');
       const top = el('span', 'tone-top');
       top.appendChild(el('span', 'ico', tone.emoji));
       top.appendChild(el('span', '', tone.label));
@@ -314,6 +315,9 @@
     dom.resultsMeta.appendChild(document.createTextNode('"' + text + '" · '));
     const strong = el('span', 'situation-quote', toneLabel);
     dom.resultsMeta.appendChild(strong);
+    if (state.tone === 'chaos') {
+      dom.resultsMeta.appendChild(document.createTextNode(' · 🤪 상황은 잊고 병맛으로 갑니다'));
+    }
 
     dom.cards.innerHTML = '';
     cards.forEach((card, index) => {

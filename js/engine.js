@@ -130,9 +130,12 @@
 
   function buildCard(scenario, options, usedLines) {
     const { audience, tone } = options;
+    const isChaos = scenario.flavor === 'chaos';
     const register = (D.audiences.find((a) => a.id === audience) || D.audiences[0]).register;
-    const frameSet = D.frames[audience] || D.frames.family || D.frames.casual;
-    const frame = frameSet[tone] || frameSet.polite;
+    const frameSet = isChaos
+      ? (D.chaosFrames[audience] || D.chaosFrames.family)
+      : (D.frames[audience] || D.frames.family);
+    const frame = isChaos ? frameSet : (frameSet[tone] || frameSet.polite);
 
     const memory = {};
     const body = fillSlots(pick(scenario.bodies), memory);
@@ -143,20 +146,20 @@
     const tail = tailOptions.length ? takeUnique(tailOptions, usedLines, 'tails') : '';
     const message = [opener, body, tail].filter(Boolean).join('\n');
 
-    const risk = clamp(
-      scenario.risk +
-        (AUDIENCE_RISK[audience] || 0) +
-        (TONE_RISK[tone] || 0) +
-        (FLAVOR_RISK[scenario.flavor] || 0) +
-        rint(-4, 4),
-      8,
-      92
-    );
-    const persuasion = clamp(
-      scenario.persuasion + (TONE_PERSUASION[tone] || 0) + rint(-3, 3),
-      45,
-      97
-    );
+    const risk = isChaos
+      ? rint(94, 99)
+      : clamp(
+          scenario.risk +
+            (AUDIENCE_RISK[audience] || 0) +
+            (TONE_RISK[tone] || 0) +
+            (FLAVOR_RISK[scenario.flavor] || 0) +
+            rint(-4, 4),
+          8,
+          92
+        );
+    const persuasion = isChaos
+      ? rint(2, 9)
+      : clamp(scenario.persuasion + (TONE_PERSUASION[tone] || 0) + rint(-3, 3), 45, 97);
 
     return {
       id: scenario.id,
@@ -190,6 +193,28 @@
     const tone = options.tone || 'polite';
     const exclude = options.exclude instanceof Set ? options.exclude : new Set();
     const ctx = analyze(text);
+
+    /* 🤪 황당 모드: 상황과 상관없이 병맛 핑계 3개 */
+    if (tone === 'chaos') {
+      const chaosPool = D.chaos.filter((sc) => sc.aud.indexOf(audience) !== -1);
+      let usable = chaosPool.filter((sc) => !exclude.has(sc.id));
+      let usedIds = new Set(exclude);
+      if (usable.length < 3) {
+        usedIds = new Set();
+        usable = chaosPool.slice();
+      }
+      const shuffled = usable.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+      const usedLines = { openers: new Set(), tails: new Set() };
+      const chaosCards = shuffled.map((sc) => {
+        usedIds.add(sc.id);
+        return buildCard(
+          { id: sc.id, title: sc.title, strategy: sc.strategy, flavor: 'chaos', risk: 99, persuasion: 3, bodies: sc.bodies, tips: sc.tips },
+          { audience: audience, tone: tone },
+          usedLines
+        );
+      });
+      return { cards: chaosCards, ctx: ctx, used: usedIds, chaos: true };
+    }
 
     let pool = D.scenarios.filter((sc) => sc.aud.indexOf(audience) !== -1);
     if (options.genericOnly) {

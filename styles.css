@@ -397,6 +397,26 @@ textarea#situation.shake { animation: shake .32s ease; }
 }
 .tone-btn[aria-checked="true"] .tone-desc { color: rgba(255,255,255,.82); }
 
+/* 🤪 황당 모드 — 한 줄 차지하는 튀는 버튼 */
+.tone-btn.tone-chaos {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FFF7D8;
+  border-style: dashed;
+}
+.tone-btn.tone-chaos .tone-top { font-size: 14.5px; }
+.tone-btn.tone-chaos .tone-desc { display: inline; }
+.tone-btn.tone-chaos:hover { background: #FFF0B8; }
+.tone-btn.tone-chaos[aria-checked="true"] {
+  background: var(--yellow);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.tone-btn.tone-chaos[aria-checked="true"] .tone-desc { color: #5A4A12; }
+
 /* 안전 안내 */
 .safety {
   margin-top: 22px;
@@ -575,6 +595,7 @@ textarea#situation.shake { animation: shake .32s ease; }
 .card.flavor-safe { --accent: var(--mint); }
 .card.flavor-detail { --accent: var(--sky); }
 .card.flavor-bold { --accent: var(--coral); }
+.card.flavor-chaos { --accent: var(--yellow); }
 
 @keyframes cardIn {
   from { opacity: 0; transform: translateY(16px) scale(.985); }
@@ -649,6 +670,7 @@ textarea#situation.shake { animation: shake .32s ease; }
 }
 .card.flavor-detail .bubble { background: #EEF7FF; }
 .card.flavor-bold .bubble { background: #FFF0EC; }
+.card.flavor-chaos .bubble { background: #FFFBEA; }
 
 .meters {
   display: grid;
