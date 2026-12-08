@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF6EC" />
+<title>핑계GO — 눈치 챙겨주는 핑계·거절 멘트 생성기</title>
+<meta name="description" content="상황만 적으면 카톡에 그대로 붙여넣을 핑계 멘트 3개를 만들어 주는 웹앱. 엄마 눈치, 회식 탈출, 지각, 약속 캔슬, 늦은 답장까지 상황·상대·톤에 맞춰 골라 드립니다." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="핑계GO — 눈치 챙겨주는 핑계·거절 멘트 생성기" />
+<meta property="og:description" content="오늘은 뭐라고 둘러댈까? 상황·상대·톤만 고르면 카톡 복붙용 핑계 3개가 나옵니다." />
+<meta property="og:url" content="https://roro0913.github.io/excuse-go/" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="핑계GO — 눈치 챙겨주는 핑계·거절 멘트 생성기" />
+<meta name="twitter:description" content="상황만 적으면 카톡 복붙용 핑계 3개가 나옵니다." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="bg-dots" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="핑계GO 홈">
+      <span class="brand-mark" aria-hidden="true">🎭</span>
+      <span class="brand-text">핑계<em>GO</em></span>
+    </a>
+    <span class="topbar-note">무료 · 로그인 없음</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="hero-kicker">눈치 챙겨주는 핑계·거절 멘트 생성기</p>
+    <h1 class="hero-title">오늘은,<br /><span class="hl">뭐라고 둘러댈까?</span></h1>
+    <p class="hero-sub">상황만 적어 주세요. 카톡에 <b>그대로 붙여넣을</b> 핑계 멘트 3개를 만들어 드려요.</p>
+    <div class="hero-tags" aria-hidden="true">
+      <span class="tag tag-a">📡 엄마 레이더</span>
+      <span class="tag tag-b">🍻 회식 탈출</span>
+      <span class="tag tag-c">📵 읽씹 방어</span>
+      <span class="tag tag-d">⏰ 지각 보고</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="maker-title">
+    <h2 class="sr-only" id="maker-title">핑계 만들기</h2>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">1</span>
+        <h3>지금 어떤 상황인가요?</h3>
+      </div>
+      <div class="field">
+        <label class="sr-only" for="situation">상황 설명</label>
+        <textarea id="situation" rows="3" maxlength="120" placeholder="예: 남자친구랑 놀러 가기로 했는데 엄마가 의심하고 있어"></textarea>
+        <div class="field-foot">
+          <span id="counter" class="counter">0 / 120</span>
+          <button type="button" id="clearBtn" class="link-btn">지우기</button>
+        </div>
+      </div>
+      <div class="presets" id="presetGroup" role="group" aria-label="상황 프리셋"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">2</span>
+        <h3>누구에게 말할 건가요?</h3>
+      </div>
+      <div class="seg" id="audienceGroup" role="radiogroup" aria-label="상대방"></div>
+    </div>
+
+    <div class="step">
+      <div class="step-head">
+        <span class="step-num">3</span>
+        <h3>어떤 톤이 좋을까요?</h3>
+      </div>
+      <div class="tones" id="toneGroup" role="radiogroup" aria-label="말투"></div>
+    </div>
+
+    <div id="safety" class="safety" hidden>
+      <p class="safety-title"></p>
+      <p class="safety-body"></p>
+    </div>
+
+    <button type="button" id="generateBtn" class="cta">
+      <span class="cta-label">핑계 3개 뽑기</span>
+      <span class="cta-emoji" aria-hidden="true">🎲</span>
+    </button>
+    <p class="cta-hint">Ctrl / ⌘ + Enter 로도 만들 수 있어요</p>
+  </section>
+
+  <div id="cooking" class="cooking" hidden aria-live="polite">
+    <div class="cooking-dice" aria-hidden="true">🎲</div>
+    <p class="cooking-text" id="cookingText">핑계 반죽하는 중…</p>
+    <div class="skeleton-row" aria-hidden="true">
+      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    </div>
+  </div>
+
+  <section id="results" class="results" hidden aria-live="polite">
+    <div class="results-head">
+      <div class="results-heading">
+        <p class="results-kicker">이렇게 말해보세요</p>
+        <h2 class="results-title" id="resultsTitle">핑계 3종 세트</h2>
+        <p class="results-meta" id="resultsMeta"></p>
+      </div>
+      <button type="button" id="copyAllBtn" class="ghost-btn">📄 세 개 한 번에 복사</button>
+    </div>
+    <div id="cards" class="cards"></div>
+    <div class="again-wrap">
+      <button type="button" id="againBtn" class="again-btn">
+        <span aria-hidden="true">🎲</span> 다른 핑계 더 뽑기
+      </button>
+      <button type="button" id="editBtn" class="link-btn">상황 수정하기</button>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title">핑계를 쓸 때 알아두면 좋은 3가지</h2>
+    <ol class="notes-list">
+      <li><b>디테일은 하나만.</b> 장소·시간·이름 중 하나를 콕 집어 말하면 나머지는 상대가 안 캐물어요.</li>
+      <li><b>다음 약속을 붙이세요.</b> "다음엔 내가 맞출게" 한 줄이 거절을 훨씬 부드럽게 만듭니다.</li>
+      <li><b>큰일엔 쓰지 마세요.</b> 이 앱은 웃자고 만든 도구예요. 돈·건강·관계의 큰 문제는 솔직한 대화가 제일 빠릅니다.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><b>핑계GO</b> · 재미로 쓰는 눈치 대응 도구</p>
+    <p class="footer-small">서버도 API 키도 없이 브라우저에서만 동작합니다 · 문의는 GitHub <a href="https://github.com/roro0913/excuse-go" target="_blank" rel="noopener">roro0913/excuse-go</a></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- GA4 자리는 비워 두었습니다. ga4Id에 "G-XXXXXXXXXX"를 넣으면 자동으로 붙습니다. -->
+<script>
+  window.ANALYTICS_CONFIG = {
+    ga4Id: '',
+    debug: false
+  };
+</script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
