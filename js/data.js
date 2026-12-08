@@ -211,7 +211,7 @@
     },
     {
       id: 'fam-alba',
-      cats: ['family', 'hide', 'money'],
+      cats: ['family', 'hide'],
       aud: ['family'],
       flavor: 'bold',
       title: '친구 대타 알바',
@@ -807,7 +807,7 @@
     },
     {
       id: 'any-doc-appointment',
-      cats: ['any', 'money', 'home'],
+      cats: ['any', 'home'],
       aud: ['family', 'friend', 'lover'],
       flavor: 'safe',
       title: '관공서·은행 예약',
@@ -1156,7 +1156,7 @@
     family: {
       polite: {
         openers: ['엄마, 잠깐만. 할 말이 있어.', '엄마, 미안한데 미리 말할게.', '엄마, 화내기 전에 들어봐.'],
-        tails: ['걱정하게 해서 미안해. 정리되면 바로 연락할게.', '이해해 주면 고맙고, 안 되면 내가 맞출게.', '조심해서 다녀올게. 연락은 계속 받을게.']
+        tails: ['걱정하게 해서 미안해. 정리되면 바로 연락할게.', '이해해 주면 고맙고, 안 되면 내가 맞출게.', '걱정하게 해서 미안해. 금방 끝나면 바로 연락할게.']
       },
       playful: {
         openers: ['엄마, 웃지 말고 들어봐 ㅋㅋ', '엄마~ 나 오늘 좀 웃긴 일이 있어서', '엄마, 나 오늘 핑계 하나 쓸게 ㅋㅋ'],

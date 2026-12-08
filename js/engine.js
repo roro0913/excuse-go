@@ -20,6 +20,13 @@
   const FLAVOR_RISK = { safe: -2, detail: 0, bold: 6 };
   const TONE_PERSUASION = { polite: 2, playful: -4, urgent: 1, bold: -2 };
 
+  /* 상황 태그별 무게 — "늦게 답장"처럼 두 태그가 겹칠 때 진짜 의도를 고른다 */
+  const CAT_WEIGHT = {
+    family: 1.15, hide: 1.1, trip: 1.05, dinner: 1.05, late: 0.95, cancel: 1.05,
+    lover: 1.15, reply: 1.25, event: 1.05, money: 1.05, sick: 0.95, tired: 0.9,
+    study: 1.0, pet: 1.05, home: 1.05
+  };
+
   /* 입력 문장에서 상황 태그를 읽어낸다 */
   function analyze(text) {
     const source = String(text || '').toLowerCase();
@@ -68,7 +75,7 @@
     scenario.cats.forEach((cat) => {
       if (cat === 'any') return;
       if (cats.has(cat)) {
-        score += (cat === 'family' || cat === 'hide') ? 1.5 : 2;
+        score += 2 * (CAT_WEIGHT[cat] || 1);
       }
     });
     return score;
@@ -105,11 +112,14 @@
 
     const topScore = ranked[0].score;
     const relevant = ranked.filter((x) => x.score > 0);
+    const sameFlavor = ranked.filter((x) => x.scenario.flavor === flavor);
+    const flavorTop = sameFlavor.length ? sameFlavor[0].score : 0;
     const tiers = [
-      ranked.filter((x) => x.scenario.flavor === flavor && x.score >= topScore && topScore > 0),
-      ranked.filter((x) => x.scenario.flavor === flavor && x.score > 0),
-      ranked.filter((x) => x.score >= topScore && topScore > 0),
-      relevant
+      sameFlavor.filter((x) => x.score > 0 && x.score >= flavorTop - 0.05),
+      sameFlavor.filter((x) => x.score > 0),
+      sameFlavor,
+      relevant,
+      ranked.filter((x) => x.score >= topScore && topScore > 0)
     ];
 
     for (let i = 0; i < tiers.length; i += 1) {
